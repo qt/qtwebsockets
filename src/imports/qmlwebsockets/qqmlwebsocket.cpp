@@ -103,13 +103,13 @@
 */
 
 /*!
-  \qmlsignal WebSocket::textMessageReceived(QString message)
+  \qmlsignal WebSocket::textMessageReceived(string message)
   This signal is emitted when a text message is received.
   \a message contains the bytes received.
 */
 
 /*!
-  \qmlsignal WebSocket::binaryMessageReceived(QString message)
+  \qmlsignal WebSocket::binaryMessageReceived(ArrayBuffer message)
   \since 5.8
   This signal is emitted when a binary message is received.
   \a message contains the bytes received.
