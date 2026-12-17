@@ -22,7 +22,7 @@ qhp.QtWebSockets.subprojects = manual examples classes qml
 
 qhp.QtWebSockets.subprojects.classes.title          = C++ Classes
 qhp.QtWebSockets.subprojects.classes.indexTitle     = Qt WebSockets C++ Classes
-qhp.QtWebSockets.subprojects.classes.selectors      = class headerfile
+qhp.QtWebSockets.subprojects.classes.selectors      = class namespace headerfile
 qhp.QtWebSockets.subprojects.classes.sortPages      = true
 
 qhp.QtWebSockets.subprojects.qml.title              = QML Types
