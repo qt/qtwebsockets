@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(qmlwebsocketserver LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/websockets/qmlwebsocketserver")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick WebSockets)
+
+qt_standard_project_setup()
 
 qt_add_executable(qmlwebsocketserver
     main.cpp
@@ -23,11 +23,11 @@ set_target_properties(qmlwebsocketserver PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(qmlwebsocketserver PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Quick
-    Qt::WebSockets
+target_link_libraries(qmlwebsocketserver PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Quick
+    Qt6::WebSockets
 )
 
 # Resources:
@@ -35,7 +35,7 @@ set(data_resource_files
     "qml/qmlwebsocketserver/main.qml"
 )
 
-qt6_add_resources(qmlwebsocketserver "data"
+qt_add_resources(qmlwebsocketserver "data"
     PREFIX
         "/"
     FILES
