@@ -8,8 +8,6 @@ if (ANDROID)
     message(FATAL_ERROR "This project cannot be built on Android.")
 endif()
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -17,6 +15,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/websockets/sslechoserver")
 
 find_package(Qt6 REQUIRED COMPONENTS WebSockets)
+
+qt_standard_project_setup()
 
 qt_add_executable(sslechoserver
     main.cpp
@@ -28,8 +28,8 @@ set_target_properties(sslechoserver PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(sslechoserver PUBLIC
-    Qt::WebSockets
+target_link_libraries(sslechoserver PRIVATE
+    Qt6::WebSockets
 )
 
 # Resources:
@@ -38,7 +38,7 @@ set(securesocketclient_resource_files
     "localhost.key"
 )
 
-qt6_add_resources(sslechoserver "securesocketclient"
+qt_add_resources(sslechoserver "securesocketclient"
     PREFIX
         "/"
     FILES

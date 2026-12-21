@@ -8,8 +8,6 @@ if (ANDROID)
     message(FATAL_ERROR "This project cannot be built on Android.")
 endif()
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -17,6 +15,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/websockets/echoclient")
 
 find_package(Qt6 REQUIRED COMPONENTS Core WebSockets)
+
+qt_standard_project_setup()
 
 qt_add_executable(echoclient
     echoclient.cpp echoclient.h
@@ -28,9 +28,9 @@ set_target_properties(echoclient PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(echoclient PUBLIC
-    Qt::Core
-    Qt::WebSockets
+target_link_libraries(echoclient PRIVATE
+    Qt6::Core
+    Qt6::WebSockets
 )
 
 install(TARGETS echoclient
